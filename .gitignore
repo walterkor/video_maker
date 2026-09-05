@@ -1,0 +1,33 @@
+# 의존성
+node_modules/
+
+# 렌더 결과물 (mp4, 컨택트 시트, 스틸 확인용 이미지)
+out/
+
+# remotion bundle 출력
+build/
+dist/
+
+# 환경 변수 / 비밀 값
+.env
+.env.*
+!.env.example
+
+# 로그 / 캐시
+*.log
+npm-debug.log*
+yarn-error.log*
+.cache/
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 에디터
+.vscode/
+.idea/
+*.swp
+
+# Claude Code 로컬 설정
+.claude/settings.local.json
