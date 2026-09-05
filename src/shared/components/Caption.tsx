@@ -12,34 +12,34 @@ const CaptionBody: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { durationInFrames } = useVideoConfig();
   return (
     <Interactive.Div
-      name="Caption text"
-      style={{
-        position: "absolute",
-        left: layout.captionInset,
-        right: layout.captionInset,
-        bottom: layout.captionBottom,
-        textAlign: "center",
-        fontFamily: sans,
-        fontSize: layout.captionFontSize,
-        lineHeight: 1.5,
-        fontWeight: 400,
-        letterSpacing: "-0.011em",
-        color: colors.textSecondary,
-        wordBreak: "keep-all",
-        textShadow: "0 2px 16px rgba(0,0,0,0.6)",
-        opacity: interpolate(
-          frame,
-          [0, 8, durationInFrames - 6, durationInFrames],
-          [0, 1, 1, 0],
-          { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-        ),
-        translate: interpolate(frame, [0, 16], ["0px 14px", "0px 0px"], {
-          easing: motion.easeOut,
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        }),
-      }}
-    >
+  name="Caption text"
+  style={{
+    position: "absolute",
+    left: layout.captionInset,
+    right: layout.captionInset,
+    bottom: layout.captionBottom,
+    textAlign: "center",
+    fontFamily: sans,
+    fontSize: layout.captionFontSize,
+    lineHeight: 1.5,
+    fontWeight: 400,
+    letterSpacing: "-0.011em",
+    color: colors.textSecondary,
+    wordBreak: "keep-all",
+    textShadow: "0 2px 16px rgba(0,0,0,0.6)",
+    opacity: interpolate(
+      frame,
+      [0, 8, durationInFrames - 6, durationInFrames],
+      [0, 1, 1, 0],
+      { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+    ),
+    translate: interpolate(frame, [0, 16], ["0px 14px", "0px 0px"], {
+      easing: motion.easeOut,
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    }),
+  }}
+  hidden>
       {children}
     </Interactive.Div>
   );

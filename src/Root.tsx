@@ -1,5 +1,6 @@
 import "./index.css";
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Still } from "remotion";
+import { Background } from "./shared";
 import { TemplateVideo } from "./videos/_template/TemplateVideo";
 import { HardwareScene } from "./videos/why-macbook/scenes/HardwareScene";
 import { HookScene } from "./videos/why-macbook/scenes/HookScene";
@@ -28,6 +29,10 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Folder name="Templates">
         <Composition id="Template" component={TemplateVideo} durationInFrames={300} fps={30} width={1920} height={1080} />
+      </Folder>
+      <Folder name="Assets">
+        {/* 배경만 단독 이미지로 뽑을 때: npx remotion still Background out/background.png */}
+        <Still id="Background" component={Background} width={1920} height={1080} />
       </Folder>
     </>
   );

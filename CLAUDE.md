@@ -30,6 +30,9 @@ out/                       렌더 결과물 (git 무시)
 굵기 700 이상·기울임·회전 스티커·형광 강조는 쓰지 않는다.
 
 - 캔버스 1920x1080, 30fps. `Stage`가 세이프 에어리어(좌우 120, 위 140, 아래 300 자막 영역)를 잡아 준다.
+- 배경은 `shared/components/Background.tsx` 하나로 고정한다(사용자 확정). 영상·장면마다 새 배경(다른 글로우 색, 그리드,
+  이미지, 그라데이션)을 만들지 않고, Background.tsx의 색·글로우·비네트도 바꾸지 않는다. 어두운 장면은 `<Scene muted>`만 쓴다.
+  배경 단독 이미지는 `npx remotion still Background --image-format=png out/background.png`(Root.tsx의 Assets 폴더).
 - 색은 `theme.ts`의 `colors`만 쓴다. hex를 직접 쓰지 않는다. 투명도가 필요하면 `alpha(colors.brand, 0.2)`.
   - 배경 레이어: `bg`(#08090a) → `bgRaised` → `surface`(카드) → `surfaceElevated`(터미널 크롬) → `surfaceHover`/`surfaceActive`.
     `bgMuted`(#000)는 코드블록 본문과 어두운 장면.
