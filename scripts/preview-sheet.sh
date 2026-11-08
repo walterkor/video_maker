@@ -2,8 +2,8 @@
 # Render every Nth frame of a composition at 40% scale and tile them into
 # contact sheets under out/sheets/. Look at those before rendering an mp4.
 #
-#   npm run preview -- WhyMacbook        # every 60th frame (2 s at 30 fps)
-#   npm run preview -- WhyMacbook 30     # every 30th frame
+#   npm run preview -- Template           # every 60th frame (2 s at 30 fps)
+#   npm run preview -- Template    30     # every 30th frame
 set -euo pipefail
 COMP="${1:?usage: preview-sheet.sh <composition-id> [every-nth-frame]}"
 STEP="${2:-60}"

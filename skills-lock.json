@@ -29,7 +29,7 @@
       "source": "remotion-dev/skills",
       "sourceType": "github",
       "skillPath": "skills/remotion-create/SKILL.md",
-      "computedHash": "602aed975661976a3908b5262aff19aadaaad27408f6fcfeb7e0392e5b957f53"
+      "computedHash": "19e40e14704589b827d4408e4021dd2e39452bea71c88774693bf71cc8964ac0"
     },
     "remotion-docs": {
       "source": "remotion-dev/skills",
@@ -41,7 +41,7 @@
       "source": "remotion-dev/skills",
       "sourceType": "github",
       "skillPath": "skills/remotion-interactivity/SKILL.md",
-      "computedHash": "cfb2cd812d953ad73d08b841c11ae36794c258bd23f01423caafb052d3b58d2f"
+      "computedHash": "63bd6e5c40a45f24c9f3709cbeafa4e76f9f30f1a635891090f946aac8412a80"
     },
     "remotion-maps": {
       "source": "remotion-dev/skills",
@@ -53,7 +53,7 @@
       "source": "remotion-dev/skills",
       "sourceType": "github",
       "skillPath": "skills/remotion-markup/SKILL.md",
-      "computedHash": "a18a4b5dd4941d7b562b9a3e466b8a277fee27e413e6e9351f21c552665879a6"
+      "computedHash": "cbca30f87c26b491ca15002b08293fc651e070f0de4edfe3def6620f42d85929"
     },
     "remotion-multimedia": {
       "source": "remotion-dev/skills",
@@ -83,7 +83,7 @@
       "source": "remotion-dev/skills",
       "sourceType": "github",
       "skillPath": "skills/remotion-upgrade/SKILL.md",
-      "computedHash": "e88e5888c5ac9c9f2b049eea7ada7fcb8818ae81362b9027f7deb5789678eb1a"
+      "computedHash": "1e3d3c8c53c7640830ff40e05e9b3338da4c9b3ea0e656016ca7c55ff564847d"
     },
     "web-design-guidelines": {
       "source": "vercel-labs/agent-skills",

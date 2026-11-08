@@ -8,6 +8,7 @@
   "dependencies": {
     "@remotion/cli": "4.0.520",
     "@remotion/google-fonts": "4.0.520",
+    "@remotion/media": "4.0.520",
     "@remotion/tailwind-v4": "4.0.520",
     "@remotion/transitions": "4.0.520",
     "react": "19.2.3",
@@ -29,6 +30,7 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "preview": "bash scripts/preview-sheet.sh",
+    "asset": "bash scripts/asset.sh",
     "render": "remotion render"
   },
   "sideEffects": [

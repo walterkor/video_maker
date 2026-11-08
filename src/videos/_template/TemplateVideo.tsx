@@ -3,7 +3,7 @@ import { Caption, ChapterChip, Em, Pill, Pop, Scene, Stage, Text, TitleCard } fr
 
 // Starting point for a new video. Copy this folder to src/videos/<video-id>/,
 // split the script into scenes/*.tsx, and join them with <TransitionSeries>
-// (see src/videos/why-macbook/WhyMacbook.tsx). Details: CLAUDE.md.
+// (see src/videos/_template/TemplateMain.tsx). Details: CLAUDE.md.
 export const TemplateVideo: React.FC = () => {
   const { fps } = useVideoConfig();
   const s = (sec: number) => Math.round(sec * fps);

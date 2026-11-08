@@ -2,6 +2,7 @@
 export * from "./fonts";
 export * from "./theme";
 export * from "./components/Background";
+export * from "./components/BeforeAfter";
 export * from "./components/Block";
 export * from "./components/Caption";
 export * from "./components/Card";
@@ -10,6 +11,7 @@ export * from "./components/Icons";
 export * from "./components/Pill";
 export * from "./components/Pop";
 export * from "./components/Scene";
+export * from "./components/Screenshot";
 export * from "./components/Stage";
 export * from "./components/Stamp";
 export * from "./components/Strike";
