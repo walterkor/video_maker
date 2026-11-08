@@ -146,4 +146,4 @@ npx remotion add <package>           @remotion/* 패키지는 반드시 이걸�
 
 - Tailwind v4가 스캐폴드에 포함되어 있지만 쓰지 않는다. 스타일은 전부 인라인.
 - 한글 폰트는 서브셋 요청이 많아 `fonts.ts`에 `ignoreTooManyRequestsWarning`을 켜 두었다.
-- Remotion 4.0.520 고정. 업그레이드는 remotion-upgrade 스킬로.
+- Remotion 4.0.541 고정. 업그레이드는 remotion-upgrade 스킬로.
