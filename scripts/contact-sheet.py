@@ -12,8 +12,10 @@ from PIL import Image, ImageDraw
 src, out, step = sys.argv[1], sys.argv[2], int(sys.argv[3])
 fps = int(sys.argv[4]) if len(sys.argv) > 4 else 30
 files = sorted(glob.glob(os.path.join(src, "element-*.jpeg")))
-cols, rows = 4, 3
-tw, th, bar = 640, 360, 28
+w, h = Image.open(files[0]).size
+# landscape: 4x3 tiles of 640x360; portrait (Shorts): 6x2 tiles of 360x640
+cols, rows, tw, th = (4, 3, 640, 360) if w >= h else (6, 2, 360, 640)
+bar = 28
 per = cols * rows
 os.makedirs(out, exist_ok=True)
 for si in range(0, len(files), per):

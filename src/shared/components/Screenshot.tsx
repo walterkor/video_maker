@@ -1,6 +1,6 @@
 import { Img, staticFile } from "remotion";
 import { sans } from "../fonts";
-import { colors, radius, shadow } from "../theme";
+import { colors, radius, shadow, useLayout } from "../theme";
 
 // OS chrome colours are depictions of the real UI, not palette tokens.
 const MAC_LIGHTS = ["#ff5f57", "#febc2e", "#28c840"];
@@ -12,7 +12,8 @@ const MAC_LIGHTS = ["#ff5f57", "#febc2e", "#28c840"];
 // as possible and the "window" look adds nothing.
 // The image keeps its aspect ratio and scales to `width`. `maxHeight` clips tall
 // (full-page / mobile) captures at the bottom so the frame fits inside <Stage>
-// (640px tall). Defaults fit one landscape capture in the stage.
+// (640px tall). Defaults fit one landscape capture in the stage; in Shorts
+// (portrait) the defaults come from layoutShorts (900 wide, up to 900 tall).
 export const Screenshot: React.FC<{
   src: string;
   width?: number;
@@ -20,11 +21,12 @@ export const Screenshot: React.FC<{
   title?: string;
   chrome?: boolean;
   style?: React.CSSProperties;
-}> = ({ src, width = 1400, maxHeight = 590, title, chrome = true, style }) => {
+}> = ({ src, width, maxHeight, title, chrome = true, style }) => {
+  const l = useLayout();
   return (
     <div
       style={{
-        width,
+        width: width ?? l.shotWidth,
         borderRadius: radius.xxl,
         backgroundColor: colors.surface,
         border: `1px solid ${colors.border}`,
@@ -80,7 +82,7 @@ export const Screenshot: React.FC<{
           ) : null}
         </div>
       ) : null}
-      <div style={{ maxHeight, overflow: "hidden" }}>
+      <div style={{ maxHeight: maxHeight ?? l.shotMaxHeight, overflow: "hidden" }}>
         <Img
           src={staticFile(src)}
           style={{ width: "100%", display: "block" }}

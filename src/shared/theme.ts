@@ -1,4 +1,4 @@
-import { Easing } from "remotion";
+import { Easing, useVideoConfig } from "remotion";
 
 // Design tokens shared by every video. Change here, and every video follows.
 //
@@ -98,13 +98,48 @@ export const layout = {
   width: 1920,
   height: 1080,
   fps: 30,
+  portrait: false,
   safeX: 120, // keep key content this far from the left/right edge
   stageTop: 140, // below the chapter chip
   stageBottom: 300, // reserved for the caption band
+  chipLeft: 80,
+  chipTop: 64,
   captionFontSize: 42,
   captionBottom: 110,
   captionInset: 200,
+  shotWidth: 1400, // Screenshot defaults: one landscape capture fits the stage
+  shotMaxHeight: 590,
+  pairWidth: 800, // BeforeAfter defaults: two captures side by side
+  pairMaxHeight: 500,
 } as const;
+
+// Shorts (9:16). The Shorts UI covers roughly the bottom 420px and the right
+// edge, so the stage ends higher and captions sit above that band.
+export const layoutShorts = {
+  width: 1080,
+  height: 1920,
+  fps: 30,
+  portrait: true,
+  safeX: 90,
+  stageTop: 260,
+  stageBottom: 640,
+  chipLeft: 60,
+  chipTop: 150,
+  captionFontSize: 48,
+  captionBottom: 440,
+  captionInset: 90,
+  shotWidth: 900,
+  shotMaxHeight: 900,
+  pairWidth: 900, // BeforeAfter stacks vertically in portrait
+  pairMaxHeight: 360,
+} as const;
+
+// Pick the layout from the composition size, so one scene file renders on
+// both platforms. The platform is chosen in Root.tsx (calculateMetadata).
+export const useLayout = () => {
+  const { width, height } = useVideoConfig();
+  return height > width ? layoutShorts : layout;
+};
 
 // Restrained motion: ease-out, no overshoot, short durations.
 export const motion = {

@@ -54,6 +54,8 @@ export const TitleCard: React.FC<{ index: string; title: string }> = ({ index, t
           fontFamily: sans,
           ...typeScale.title,
           color: colors.text,
+          textAlign: "center",
+          padding: "0 80px",
           marginTop: 40,
           opacity: show(8),
           translate: rise(8),

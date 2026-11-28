@@ -1,17 +1,18 @@
 import { Interactive, interpolate, useCurrentFrame } from "remotion";
 import { mono, sans } from "../fonts";
-import { colors, motion, radius } from "../theme";
+import { colors, motion, radius, useLayout } from "../theme";
 
 // Top-left breadcrumb: pill with a brand-tinted number badge.
 export const ChapterChip: React.FC<{ index: string; title: string }> = ({ index, title }) => {
   const frame = useCurrentFrame();
+  const l = useLayout();
   return (
     <Interactive.Div
       name="Chapter chip"
       style={{
         position: "absolute",
-        left: 80,
-        top: 64,
+        left: l.chipLeft,
+        top: l.chipTop,
         display: "flex",
         alignItems: "center",
         gap: 16,

@@ -1,26 +1,27 @@
 import { Interactive, interpolate, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { sans } from "../fonts";
-import { colors, layout, motion } from "../theme";
+import { colors, motion, useLayout } from "../theme";
 
 // Emphasised words: light indigo, one step heavier.
 export const Em: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <span style={{ color: colors.highlight, fontWeight: 600 }}>{children}</span>;
 };
 
-const CaptionBody: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const CaptionBody: React.FC<{ fontSize?: number; children: React.ReactNode }> = ({ fontSize, children }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
+  const l = useLayout();
   return (
     <Interactive.Div
       name="Caption text"
       style={{
         position: "absolute",
-        left: layout.captionInset,
-        right: layout.captionInset,
-        bottom: layout.captionBottom,
+        left: l.captionInset,
+        right: l.captionInset,
+        bottom: l.captionBottom,
         textAlign: "center",
         fontFamily: sans,
-        fontSize: layout.captionFontSize,
+        fontSize: fontSize ?? l.captionFontSize,
         lineHeight: 1.5,
         fontWeight: 400,
         letterSpacing: "-0.011em",
@@ -46,11 +47,13 @@ const CaptionBody: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 };
 
 // Timing is given in seconds relative to the scene start.
+// `fontSize` overrides the platform default for one video (e.g. 42 instead of the Shorts 48).
 export const Caption: React.FC<{
   from: number;
   to: number;
+  fontSize?: number;
   children: React.ReactNode;
-}> = ({ from, to, children }) => {
+}> = ({ from, to, fontSize, children }) => {
   const { fps } = useVideoConfig();
   return (
     <Sequence
@@ -58,7 +61,7 @@ export const Caption: React.FC<{
       from={Math.round(from * fps)}
       durationInFrames={Math.round((to - from) * fps) - 6}
     >
-      <CaptionBody>{children}</CaptionBody>
+      <CaptionBody fontSize={fontSize}>{children}</CaptionBody>
     </Sequence>
   );
 };
