@@ -31,3 +31,6 @@ Thumbs.db
 
 # Claude Code 로컬 설정
 .claude/settings.local.json
+
+# 나레이션 음성(TTS 산출물). 공개 저장소에 올리지 않는다. 원본은 vault의 blog/assets/<video-id>/narration.mp3
+public/*/narration.*

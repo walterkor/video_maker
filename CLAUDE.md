@@ -37,10 +37,16 @@ out/                       렌더 결과물 (git 무시). 에셋은 out/assets/
 느낌: 거의 검은 배경, 1px 헤어라인 보더, 중간 굵기(500/600)의 타이트한 헤드라인, 필 배지, 인디고 브랜드 컬러.
 굵기 700 이상·기울임·회전 스티커·형광 강조는 쓰지 않는다.
 
-- 캔버스 1920x1080, 30fps. `Stage`가 세이프 에어리어(좌우 120, 위 140, 아래 300 자막 영역)를 잡아 준다.
+- 캔버스는 유튜브 1920x1080과 쇼츠 1080x1920 두 가지, 30fps. 모든 컴포지션에 `platform` prop(youtube/shorts)이 있어
+  Studio 오른쪽 Props 패널의 드롭다운으로 고르면 캔버스가 바뀐다(Root.tsx의 `calculateMetadata`). 장면 파일 하나로 두 캔버스를 다 만든다.
+  CLI는 `--props='{"platform":"shorts"}'`. Studio의 Render 버튼은 쇼츠일 때 파일명에 `-shorts`를 붙인다.
+- `Stage`가 세이프 에어리어를 잡아 준다. 유튜브: 좌우 120, 위 140, 아래 300(자막 영역). 쇼츠: 좌우 90, 위 260, 아래 640
+  (쇼츠 UI가 덮는 하단 약 420px 회피 + 자막) → 쇼츠 Stage는 900 × 1020. 값은 `theme.ts`의 `layout`/`layoutShorts`이고
+  공용 컴포넌트는 `useLayout()`으로 읽는다. 장면 코드에서 가로폭을 고정해야 하면 `useLayout().portrait`로 분기한다.
+  쇼츠에서 `title`(100px)보다 큰 변형은 피한다(한 줄에 한글 약 9자).
 - 배경은 `shared/components/Background.tsx` 하나로 고정한다(사용자 확정). 영상·장면마다 새 배경(다른 글로우 색, 그리드,
   이미지, 그라데이션)을 만들지 않고, Background.tsx의 색·글로우·비네트도 바꾸지 않는다. 어두운 장면은 `<Scene muted>`만 쓴다.
-  배경 단독 이미지는 `npx remotion still Background --image-format=png out/background.png`(Root.tsx의 Assets 폴더).
+  배경 단독 이미지는 `npx remotion still Background --image-format=png out/background.png`(Root.tsx의 Assets 폴더, 쇼츠는 `BackgroundShorts`).
 - 색은 `theme.ts`의 `colors`만 쓴다. hex를 직접 쓰지 않는다. 투명도가 필요하면 `alpha(colors.brand, 0.2)`.
   - 배경 레이어: `bg`(#08090a) → `bgRaised` → `surface`(카드) → `surfaceElevated`(터미널 크롬) → `surfaceHover`/`surfaceActive`.
     `bgMuted`(#000)는 코드블록 본문과 어두운 장면.
@@ -54,18 +60,28 @@ out/                       렌더 결과물 (git 무시). 에셋은 out/assets/
   subheading 64 / strong 48(굵기 600) / lead 60 / body 40 / small 28(굵기 400) / overline 32 / label 24(굵기 500).
   스케일에 없는 크기는 `style`로 덮어쓰되 한 장면에 한두 번 이상 쓰지 않는다. 코드·숫자는 `mono` prop.
 - 강조는 색이 아니라 대비로 만든다: 핵심 단어는 `text` 흰색 또는 `highlight`, 나머지 문장은 `textSecondary`/`textMuted`.
-- 자막(`Caption`)은 42px, `textSecondary`, 하단 110px. 강조어는 `<Em>`(highlight + 굵기 600). 한 자막은 두 줄을 넘기지 않는다.
+- 자막(`Caption`)은 42px, `textSecondary`, 하단 110px(쇼츠: 48px, 하단 440px). 강조어는 `<Em>`(highlight + 굵기 600).
+  한 자막은 두 줄을 넘기지 않는다. 쇼츠는 폭 900이라 한 줄에 한글 약 18자이니 긴 문장은 더 잘게 나눈다.
 - 라운딩은 `radius` 토큰(xs 6 / sm 10 / md 14 / lg 20 카드·터미널 / xl 28 / xxl 40 / full 필). 그림자는 `shadow.card`/`elevated`/`button`/`ring`.
 - 배지·태그는 `Pill`(tone: neutral / brand / primary / success / danger), 큰 스티커는 `Stamp`(tone, filled). 회전 없음.
 - 모션: 등장은 `Pop`(페이드 + 16px 상승 + 96%→100%, 오버슈트 없음), 블록 전환은 `Block`(페이드),
   시차는 `<Sequence from layout="none">`. 이징은 `motion.easeOut`, 스프링은 `motion.spring`(damping 200)만.
   CSS transition/animation 금지. 모든 움직임은 `useCurrentFrame` + `interpolate`.
 - 이모지 금지(렌더 환경마다 다르게 나옴). 아이콘은 `Icons.tsx`에 SVG로 추가한다.
+- **되도록 아이콘을 쓴다**(사용자 확정 2026-11-28). 글자만 든 상자로 장면을 채우지 않는다. 개념·장치·단계가 나오면
+  선 아이콘을 붙인다: 카드나 흐름 상자의 왼쪽·위, 또는 장면 맨 위의 아이콘 타일. 장면 첫 프레임부터 아이콘 하나는 보이게 한다.
+  - 모양: 단순한 선 아이콘(SVG, 선 굵기 3~5, 둥근 끝). 색은 `colors` 토큰(중립 `textSecondary`, 강조 `highlight`, 정상 `success`, 위험 `danger`).
+  - 화면을 큰 사물 그림 하나로 채우기보다 **카드 + 선 아이콘** 조합을 쓴다(파일 목록 창, 검사 패널, 장치 카드처럼).
+  - 한 영상에서만 쓰는 아이콘은 그 영상의 `parts.tsx`나 장면 파일에 둔다. 두 번째 영상에서도 쓰이면 `Icons.tsx`로 올린다.
+  - 상표 로고(OS·제품 로고)는 직접 그리지 않고 일반 도형(서버, 모니터 등)으로 대신한다. 공식 로고가 필요하면
+    사용자가 준 이미지 파일을 `public/<video-id>/`에 두고 `<Img>`로 쓴다.
+  - 참고 구현: `src/videos/powershell-in-memory-execution/`의 S2(파일 목록 + 검사 패널), S4·S6(아이콘 타일), S8(장치 카드), S19(아이콘 카드 흐름).
 - 이미지는 `public/<video-id>/NN-desc.png`에 두고 `<Img src={staticFile(...)}>`로만 쓴다. `<img>`·외부 URL·import 금지.
 - 스크린샷은 맨 이미지로 두지 않는다. `Screenshot`(브라우저 크롬 + 헤어라인 보더 + radius.xxl)로 감싸고,
   전·후 비교는 `BeforeAfter`(Screenshot 두 장 + Before/After 필, `afterAt`으로 오른쪽 등장 지연)로 만든다.
   둘 다 `src`는 public 기준 경로 `"<video-id>/NN-desc.png"`를 받고 안에서 `staticFile`을 붙인다.
-  기본값은 Stage(높이 640)에 맞춰져 있다: 단독 1400 × 최대 590, 비교 800 × 2 × 최대 500. 세로가 넘치면 아래를 자른다(위 정렬).
+  기본값은 Stage에 맞춰져 있다. 유튜브: 단독 1400 × 최대 590, 비교 800 × 2 × 최대 500. 쇼츠: 단독 900 × 최대 900,
+  비교는 세로로 쌓아 900 × 2 × 최대 360(16:9 캡처를 다 보이려면 `width` 640). 세로가 넘치면 아래를 자른다(위 정렬).
   전체를 보여줘야 하면 `width`를 줄인다(16:9 캡처는 1040). 비율은 유지하고 늘이지 않는다. 레티나 원본을 리사이즈하지 않는다.
 - Studio에서 편집 가능하도록 애니메이션 값은 `Interactive.Div` 안에 인라인 `interpolate()`로 둔다
   (remotion-interactivity 스킬 참고).
@@ -88,10 +104,13 @@ out/                       렌더 결과물 (git 무시). 에셋은 out/assets/
 2. `src/videos/_template/TemplateVideo.tsx`를 참고해 장면마다 `scenes/S<n><제목>.tsx`를 만들고, `<Pascal>.tsx`에서
    `TransitionSeries`로 잇는다(연결 예시는 `src/videos/_template/TemplateMain.tsx`).
 3. `Root.tsx`에 메인 컴포지션(`id="<Pascal>"`)과 `<Folder name="<Pascal>-Scenes">` 안 장면별 컴포지션(`S<n>-<제목>`)을 등록한다.
+   둘 다 `defaultProps={{ platform: "youtube" }} {...FRAME}`를 붙인다(defaultProps는 Studio가 되써야 하므로 인라인 리터럴로).
 4. `npm run lint` 통과 → `npm run preview -- <CompId>`로 `out/sheets/`의 컨택트 시트를 눈으로 확인 →
    의심되는 프레임은 `npx remotion still <CompId> --frame=N --scale=0.5 out/check.jpg`.
+   쇼츠도 낼 영상이면 `npm run preview -- <CompId> 60 --props='{"platform":"shorts"}'`로 한 번 더 본다.
 5. 사용자와 장면 단위로 수정한다. 피드백은 "S3 캡션 2번", "S2 비주얼 늦춰줘"처럼 장면 번호로 받는다.
-6. mp4 렌더는 사용자가 요청할 때만: `npx remotion render <CompId> out/<video-id>.mp4`. 렌더 후 경로와 길이를 알린다.
+6. mp4 렌더는 사용자가 요청할 때만: `npx remotion render <CompId> out/<video-id>.mp4`,
+   쇼츠는 `npx remotion render <CompId> --props='{"platform":"shorts"}' out/<video-id>-shorts.mp4`. 렌더 후 경로와 길이를 알린다.
 
 ## 에셋 만들기 (영상이 아닌 부품)
 
@@ -136,9 +155,11 @@ out/                       렌더 결과물 (git 무시). 에셋은 out/assets/
 ```
 npm run dev                          Studio 미리보기 (localhost:3000)
 npm run lint                         eslint + tsc
-npm run preview -- <CompId> [N]      N프레임 간격 컨택트 시트 → out/sheets/ (Pillow 필요)
+npm run preview -- <CompId> [N] [render 플래그...]   N프레임 간격 컨택트 시트 → out/sheets/ (Pillow 필요)
+npm run preview -- <CompId> 60 --props='{"platform":"shorts"}'   쇼츠 컨택트 시트
 npm run asset -- <CompId> [webm|mov|both]   투명 배경 에셋 렌더 → out/assets/
 npx remotion render <CompId> out/x.mp4
+npx remotion render <CompId> --props='{"platform":"shorts"}' out/x-shorts.mp4
 npx remotion add <package>           @remotion/* 패키지는 반드시 이걸로 설치 (버전 일치)
 ```
 
