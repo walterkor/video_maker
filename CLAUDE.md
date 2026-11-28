@@ -44,6 +44,18 @@ out/                       렌더 결과물 (git 무시). 에셋은 out/assets/
   (쇼츠 UI가 덮는 하단 약 420px 회피 + 자막) → 쇼츠 Stage는 900 × 1020. 값은 `theme.ts`의 `layout`/`layoutShorts`이고
   공용 컴포넌트는 `useLayout()`으로 읽는다. 장면 코드에서 가로폭을 고정해야 하면 `useLayout().portrait`로 분기한다.
   쇼츠에서 `title`(100px)보다 큰 변형은 피한다(한 줄에 한글 약 9자).
+- **쇼츠는 작게 만든다**(사용자 확정 2026-11-28: 폰에서 보니 콘텐츠가 전체적으로 너무 컸다). 쇼츠는 폰 화면을 꽉 채워
+  보이므로, Stage를 가득 채우는 유튜브식 크기 감각으로 만들면 과하다. 아래 숫자는 출발점이고, 사용자가 폰에서 보고
+  더 줄이라고 하면 그 값을 여기에 고쳐 적는다.
+  - Stage(900 × 1020)를 꽉 채우지 않는다. 카드·터미널·도식의 폭은 760 안팎(Stage의 약 85%)으로 잡고,
+    세로도 Stage의 2/3 정도까지만 쓴다. 여백이 남는 것이 정상이다.
+  - 글자는 한 단계 작은 variant를 쓴다: `title`(100) 자리에 `heading`(84), `heading` 자리에 `subheading`(64).
+    흐름 상자 글자는 30 안팎, 터미널은 24~26.
+  - 자막은 42px(`<Caption fontSize={42}>`. `layoutShorts`의 기본값은 48이다), `Stamp`는 44px.
+    1편(network-basics)에서도 사용자가 같은 값으로 줄였다.
+  - 아이콘 타일은 120 안팎, 카드 안 아이콘은 56~64.
+  - 컨택트 시트만 보고 크기를 판단하지 않는다. Studio 미리보기를 실제 폰 화면 크기(높이 약 15cm)로 줄여 보거나,
+    mp4를 폰으로 옮겨서 본다.
 - 배경은 `shared/components/Background.tsx` 하나로 고정한다(사용자 확정). 영상·장면마다 새 배경(다른 글로우 색, 그리드,
   이미지, 그라데이션)을 만들지 않고, Background.tsx의 색·글로우·비네트도 바꾸지 않는다. 어두운 장면은 `<Scene muted>`만 쓴다.
   배경 단독 이미지는 `npx remotion still Background --image-format=png out/background.png`(Root.tsx의 Assets 폴더, 쇼츠는 `BackgroundShorts`).
